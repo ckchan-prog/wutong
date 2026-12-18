@@ -1,0 +1,17 @@
+{
+  "name": "wutong",
+  "private": true,
+  "version": "0.0.0",
+  "description": "梧桐 monorepo：鳳凰非梧桐不棲。一個網站，底下放各種 App。",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.158.0"
+  }
+}
