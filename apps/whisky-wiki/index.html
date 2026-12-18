@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>琥珀誌｜威士忌百科與品飲工具 · 梧桐</title>
+    <meta
+      name="description"
+      content="面向香港威士忌愛好者的知識百科與工具：世界產區風味雷達、橡木桶圖鑑、經典酒款篩選、香港烈酒稅與稀釋計算器及個人品飲筆記。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="back-link" href="../../">← 返回梧桐</a>
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <i data-lucide="wine" style="width: 22px; height: 22px"></i>
+            </div>
+            <div>
+              <h1 class="brand-title">琥珀誌 · 威士忌百科</h1>
+              <p class="brand-sub">Whisky Encyclopedia &amp; Tasting Workbench</p>
+            </div>
+          </div>
+        </div>
+        <div class="hk-badge">
+          <i data-lucide="map-pin" style="width: 14px; height: 14px"></i>
+          香港威士忌愛好者版本
+        </div>
+      </header>
+
+      <section class="hero" aria-label="簡介">
+        <div>
+          <p class="hero-kicker">生命之水 · UISGE BEATHA</p>
+          <h2 class="hero-title">由產區、桶型到香港稅制，一本帶得走的威士忌百科。</h2>
+          <p class="hero-desc">
+            無論你今晚喺中環酒吧想搵一杯啱口味嘅單杯，定係想研究艾雷島泥煤、雪莉桶工藝、計計香港新烈酒稅，或者記低剛開瓶嘅品飲心得，呢度都幫你整理好。
+          </p>
+        </div>
+        <div class="hero-stats" aria-label="百科收錄統計">
+          <div class="stat-box">
+            <span class="stat-num" id="statRegions">9</span>
+            <span class="stat-label">世界主要產區與風味雷達</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statBottles">14</span>
+            <span class="stat-label">經典酒款與香港參考價</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statCasks">6</span>
+            <span class="stat-label">核心橡木桶色澤與風味</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statNotes">0</span>
+            <span class="stat-label">我的本機品飲筆記</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="功能分頁">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="regions">
+          <i data-lucide="compass" style="width: 16px; height: 16px"></i>
+          世界產區
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="bottles">
+          <i data-lucide="sparkles" style="width: 16px; height: 16px"></i>
+          經典酒款庫
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="casks">
+          <i data-lucide="layers" style="width: 16px; height: 16px"></i>
+          橡木桶與術語
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tools">
+          <i data-lucide="calculator" style="width: 16px; height: 16px"></i>
+          香港工具箱
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="journal">
+          <i data-lucide="book-open" style="width: 16px; height: 16px"></i>
+          品飲筆記本
+        </button>
+      </nav>
+
+      <!-- Tab 1: Regions -->
+      <section class="tab-panel active" id="panel-regions" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">世界威士忌產區與風味圖譜</h3>
+            <p class="section-sub">點選左側產區，檢視五維風味雷達、代表酒廠與香港買酒貼士。</p>
+          </div>
+        </div>
+        <div class="region-layout">
+          <div class="region-list" id="regionList"></div>
+          <div class="region-detail" id="regionDetail"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Bottles -->
+      <section class="tab-panel" id="panel-bottles" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">經典酒廠與風味篩選庫</h3>
+            <p class="section-sub">點擊任何酒款卡片，查看完整香氣／口感／尾韻筆記與建議飲法。</p>
+          </div>
+          <span class="hk-badge" id="bottleCountBadge">共 14 款</span>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="bottleSearch"
+            class="search-input"
+            placeholder="搜尋酒名、英文名、產區或風味（例如：雲頂、泥煤、雪莉、蜂蠟）…"
+          />
+          <div class="chips" id="styleChips"></div>
+        </div>
+
+        <div class="grid-3" id="bottleGrid"></div>
+      </section>
+
+      <!-- Tab 3: Casks & Glossary -->
+      <section class="tab-panel" id="panel-casks" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">橡木桶風味圖鑑</h3>
+            <p class="section-sub">威士忌超過 60% 以上的風味與酒色都來自橡木桶熟成。</p>
+          </div>
+        </div>
+        <div class="grid-3" id="caskGrid"></div>
+
+        <div class="section-head" style="margin-top: 30px">
+          <div>
+            <h3 class="section-title">酒標與行話速查詞典</h3>
+            <p class="section-sub">看懂酒瓶上的英文縮寫，買酒、叫酒更有底氣。</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="glossarySearch"
+            class="search-input"
+            placeholder="搜尋術語（例如：NCF、IB、PPM、Single Cask、Angel's Share）…"
+          />
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <!-- Tab 4: HK Tools & Guide -->
+      <section class="tab-panel" id="panel-tools" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">香港威士忌實用計算器</h3>
+            <p class="section-sub">專為香港酒友設計的烈酒稅試算與原酒加水稀釋小工具。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- HK Duty Calculator -->
+          <article class="card">
+            <h4 style="margin: 0 0 4px; font-size: 18px">香港烈酒稅計算器（2024 新制）</h4>
+            <p class="section-sub">
+              進口價 HK$200 以下徵 100%；超出 HK$200 部分降至 10%（適用於酒精濃度 &gt;30% 烈酒）。
+            </p>
+            <div class="tool-form">
+              <div class="field">
+                <label for="dutyPrice">酒款進口價 / 完稅前價值（HKD）</label>
+                <input type="number" id="dutyPrice" min="0" step="10" value="800" />
+              </div>
+              <div class="field">
+                <label for="dutyQty">支數</label>
+                <input type="number" id="dutyQty" min="1" max="100" step="1" value="1" />
+              </div>
+            </div>
+            <div class="result-box" id="dutyResult"></div>
+          </article>
+
+          <!-- Water Dilution Calculator -->
+          <article class="card">
+            <h4 style="margin: 0 0 4px; font-size: 18px">原酒加水稀釋計算器</h4>
+            <p class="section-sub">
+              喝 Cask Strength（原桶強度）想降到最甜順的酒精度？幫你精準算出要加幾 ml／幾滴水。
+            </p>
+            <div class="tool-form">
+              <div class="field">
+                <label for="abvCurrent">原酒酒精度 ABV（%）</label>
+                <input type="number" id="abvCurrent" min="30" max="80" step="0.1" value="58.4" />
+              </div>
+              <div class="field">
+                <label for="abvTarget">目標酒精度 ABV（%）</label>
+                <input type="number" id="abvTarget" min="20" max="75" step="0.5" value="46" />
+              </div>
+              <div class="field">
+                <label for="pourVolume">杯中酒量（ml，酒吧單杯常見 20 或 30 ml）</label>
+                <input type="number" id="pourVolume" min="5" max="700" step="5" value="30" />
+              </div>
+            </div>
+            <div class="result-box" id="dilutionResult"></div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 30px">
+          <div>
+            <h3 class="section-title">香港威士忌愛好者在地指南</h3>
+            <p class="section-sub">針對香港氣候、稅制與酒吧文化的實用心得。</p>
+          </div>
+        </div>
+        <div class="grid-2" id="hkGuideGrid"></div>
+      </section>
+
+      <!-- Tab 5: Tasting Journal -->
+      <section class="tab-panel" id="panel-journal" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">我的個人品飲筆記本</h3>
+            <p class="section-sub">所有紀錄保存在你的瀏覽器本機（localStorage），隨時記下每杯好酒。</p>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn btn-ghost" type="button" id="exportJournalBtn">匯出 JSON 備份</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items: start">
+          <form class="card" id="journalForm">
+            <h4 style="margin: 0 0 10px; font-size: 17px">新增一筆品飲紀錄</h4>
+            <div class="tool-form">
+              <div class="field">
+                <label for="jName">酒名 *</label>
+                <input type="text" id="jName" required placeholder="例如：Springbank 10 / 樂加維林 16" />
+              </div>
+              <div class="field">
+                <label for="jMeta">產區 / 桶型 / 酒精度</label>
+                <input type="text" id="jMeta" placeholder="例如：坎貝爾鎮 · 46% · 波本+雪莉" />
+              </div>
+              <div class="field">
+                <label for="jWhere">香港入手價或品飲地點</label>
+                <input type="text" id="jWhere" placeholder="例如：中環酒吧單杯 HK$160 / 自家開瓶 HK$680" />
+              </div>
+              <div class="field">
+                <label for="jRating">個人評分（1-5 星）</label>
+                <select id="jRating">
+                  <option value="5">★★★★★（5 分 · 驚豔必回購）</option>
+                  <option value="4" selected>★★★★☆（4 分 · 很喜歡）</option>
+                  <option value="3">★★★☆☆（3 分 · 不錯，中規中矩）</option>
+                  <option value="2">★★☆☆☆（2 分 · 不太合口味）</option>
+                  <option value="1">★☆☆☆☆（1 分 · 避雷）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jNotes">香氣、口感與心得</label>
+                <textarea
+                  id="jNotes"
+                  rows="3"
+                  placeholder="記下聞到的果香、煙燻、加兩滴水後的變化，或搭配了什麼食物…"
+                ></textarea>
+              </div>
+              <button class="btn" type="submit">儲存品飲筆記</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h4 style="margin: 0 0 12px; font-size: 17px">已儲存的品飲紀錄</h4>
+            <div id="journalList" style="display: grid; gap: 10px"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>琥珀誌 · 梧桐平台 App · 理性飲酒，酒後切勿駕駛</span>
+        <span>價格與稅率資料僅供參考，實際以香港海關及零售商為準</span>
+      </footer>
+    </div>
+
+    <!-- Bottle Detail Modal -->
+    <div class="modal-backdrop" id="bottleModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <h3 id="modalTitle" style="margin: 0; font-size: 21px"></h3>
+            <p id="modalSub" style="margin: 4px 0 0; font-size: 13px; color: var(--muted)"></p>
+          </div>
+          <button class="close-btn" id="closeModalBtn" type="button" aria-label="關閉">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

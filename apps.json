@@ -7,5 +7,14 @@
     "tag": "Kids",
     "icon": "",
     "lucideIcon": "car"
+  },
+  {
+    "id": "whisky-wiki",
+    "name": "琥珀誌 · 威士忌百科",
+    "description": "香港威士忌愛好者專屬：世界產區雷達、桶型圖鑑、烈酒稅與稀釋計算器及品飲筆記。",
+    "href": "./apps/whisky-wiki/",
+    "tag": "百科 · 工具",
+    "icon": "",
+    "lucideIcon": "wine"
   }
 ]

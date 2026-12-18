@@ -5,6 +5,7 @@
 目前：
 
 - [`kids-racer`](./kids-racer/)：兒童賽車
+- [`whisky-wiki`](./whisky-wiki/)：琥珀誌 · 威士忌百科（香港威士忌愛好者百科與工具）
 
 ## 加新 App
 
